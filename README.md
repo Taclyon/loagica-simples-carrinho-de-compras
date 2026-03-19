@@ -1,16 +1,104 @@
-# React + Vite
+🛒 Carrinho de Compras com useReducer (React)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Este projeto é um carrinho de compras simples desenvolvido com React utilizando o hook useReducer para gerenciamento de estado.
 
-Currently, two official plugins are available:
+📌 Objetivo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+O objetivo deste projeto é demonstrar como gerenciar estados complexos de forma organizada usando useReducer, aplicando conceitos como:
 
-## React Compiler
+Adição de produtos
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Remoção de produtos
 
-## Expanding the ESLint configuration
+Controle de quantidade (quantity)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Cálculo do total do carrinho
+
+⚙️ Tecnologias utilizadas
+
+React
+
+JavaScript (ES6+)
+
+useReducer (Hook do React)
+
+🧠 Conceitos aplicados
+🔹 useReducer
+
+Utilizado para centralizar a lógica de estado do carrinho, permitindo um código mais escalável e organizado.
+
+🔹 Actions
+
+As ações definem o que pode acontecer no carrinho:
+
+ADD_ITEM → adiciona um produto ou incrementa a quantidade
+
+REMOVE_ITEM → diminui a quantidade ou remove o produto
+
+CLEAR_CART → limpa todo o carrinho
+
+🔹 Estado inicial
+const initialState = {
+  cart: [],
+};
+🛍️ Funcionalidades
+
+✅ Adicionar produtos ao carrinho
+
+✅ Incrementar quantidade de um produto existente
+
+✅ Decrementar quantidade
+
+✅ Remover produto quando quantity = 0
+
+✅ Limpar carrinho
+
+✅ Calcular total automaticamente
+
+🧮 Lógica do carrinho
+
+Se o produto já existe → incrementa quantity
+
+Se não existe → adiciona com quantity: 1
+
+Se quantity > 1 → decrementa ao remover
+
+Se quantity === 1 → remove o item do carrinho
+
+💰 Cálculo do total
+const total = state.cart.reduce(
+  (sum, item) => sum + item.price * item.quantity,
+  0
+);
+📂 Estrutura do projeto
+
+Este projeto foi feito em um único arquivo para fins didáticos:
+
+App.jsx
+🚀 Possíveis melhorias
+
+Persistência com localStorage
+
+Uso de Context API para estado global
+
+Interface mais elaborada (UI/UX)
+
+Integração com API de produtos
+
+Separação do reducer em outro arquivo
+
+📚 Aprendizados
+
+Este projeto ajuda a entender:
+
+Quando usar useReducer em vez de useState
+
+Como estruturar ações e reducers
+
+Como lidar com estados derivados (como total)
+
+Boas práticas de organização de estado
+
+👨‍💻 Autor
+
+Desenvolvido como prática de React para evolução no gerenciamento de estado e construção de aplicações mais robustas.
